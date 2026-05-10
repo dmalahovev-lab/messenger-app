@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Настройка профиля</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #1a1625; color: white; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: #252033; padding: 40px; border-radius: 20px; width: 400px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .profile-header { display: flex; align-items: center; justify-content: center; gap: 20px; margin-bottom: 30px; }
+        .current-ava { width: 80px; height: 80px; background: #2d273f; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 40px; border: 2px solid #3a169e; }
+        .avatar-select { display: flex; justify-content: center; gap: 15px; margin: 20px 0; }
+        .avatar-select label { cursor: pointer; }
+        .avatar-select input { display: none; }
+        .ava-box { width: 60px; height: 60px; background: #2d273f; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 30px; border: 2px solid transparent; transition: 0.3s; }
+        .avatar-select input:checked + .ava-box { border-color: #3a169e; background: #3a169e; }
+        input { width: 100%; background: #2d273f; border: none; padding: 15px; margin-bottom: 20px; border-radius: 12px; color: white; outline: none; box-sizing: border-box; }
+        button { width: 100%; padding: 15px; background: #3a169e; color: white; border: none; border-radius: 12px; font-size: 18px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2 style="text-align:left; font-weight:normal;">Ваш профиль:</h2>
+        <div class="profile-header">
+            <div class="current-ava" id="display-ava">👤</div>
+            <div style="text-align:left">
+                <div id="display-name" style="font-size: 22px;">...</div>
+                <div style="font-size:12px; color:#8a63f2">В сети</div>
+            </div>
+        </div>
+        <form action="/save-profile" method="POST">
+            <div class="avatar-select">
+                <label><input type="radio" name="avatar" value="😎" checked><div class="ava-box">😎</div></label>
+                <label><input type="radio" name="avatar" value="🐱"><div class="ava-box">🐱</div></label>
+                <label><input type="radio" name="avatar" value="🤖"><div class="ava-box">🤖</div></label>
+                <label><input type="radio" name="avatar" value="👾"><div class="ava-box">👾</div></label>
+            </div>
+            <input name="firstName" id="nameInput" placeholder="Новый никнейм" required>
+            <button type="submit">Сохранить и войти</button>
+        </form>
+    </div>
+    <script>
+        async function load() {
+            const res = await fetch('/get-me');
+            const data = await res.json();
+            if(data) {
+                document.getElementById('display-name').textContent = data.firstName;
+                document.getElementById('display-ava').textContent = data.avatar;
+                document.getElementById('nameInput').value = data.firstName;
+            } else {
+                window.location.href = '/';
+            }
+        }
+        load();
+    </script>
+</body>
+</html>

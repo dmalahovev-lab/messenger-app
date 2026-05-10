@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Профиль</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #14111d; color: white; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: #1d1929; padding: 40px; border-radius: 25px; width: 450px; text-align: center; position: relative; }
+        .ava { width: 80px; height: 80px; background: #262135; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 40px; border: 2px solid #3a169e; margin: 0 auto 20px; }
+        .status-badge { font-size: 12px; font-weight: bold; margin-bottom: 20px; display: block; }
+        .online { color: #4caf50; }
+        .offline { color: #666; }
+        button { width: 100%; padding: 12px; margin-top: 10px; border-radius: 10px; border: none; font-weight: bold; cursor: pointer; color: white; background: #3a169e; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <a href="#" onclick="history.back()" style="position:absolute; top:20px; left:20px; color:#8a63f2; text-decoration:none;">🏠 Назад</a>
+        <div class="ava" id="u-ava">👤</div>
+        <h1 id="u-name" style="margin:0;">Загрузка...</h1>
+        <span id="u-status" class="status-badge offline">оффлайн</span>
+        <button onclick="alert('Заявка отправлена!')">Добавить в друзья</button>
+        <button style="background:#2e7d32;" onclick="history.back()">Написать</button>
+        <div style="font-size: 11px; opacity: 0.4; margin-top: 30px;">Аккаунт создан: <span id="u-created">...</span></div>
+    </div>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const target = params.get('user');
+        async function load() {
+            const res = await fetch('/get-user-info?name=' + encodeURIComponent(target));
+            const data = await res.json();
+            if(data) {
+                document.getElementById('u-name').textContent = data.firstName || data.username;
+                document.getElementById('u-ava').textContent = data.avatar || '👤';
+                document.getElementById('u-created').textContent = data.created;
+                const st = document.getElementById('u-status');
+                if(data.online) { st.textContent = "В сети"; st.classList.replace('offline', 'online'); }
+            }
+        }
+        load();
+    </script>
+</body>
+</html>

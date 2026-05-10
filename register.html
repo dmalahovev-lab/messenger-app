@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Регистрация</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #1a1625; color: white; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: #252033; padding: 40px; border-radius: 20px; width: 380px; }
+        .header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        h2 { margin: 0; font-size: 24px; font-weight: normal; }
+        .link { color: white; text-decoration: none; font-size: 14px; background: #3a169e; padding: 5px 15px; border-radius: 8px; }
+        input { display: block; width: 100%; background: #2d273f; border: none; padding: 15px; margin-bottom: 15px; border-radius: 12px; color: white; outline: none; box-sizing: border-box; }
+        button { width: 100%; padding: 15px; background: #3a169e; color: white; border: none; border-radius: 12px; font-size: 18px; cursor: pointer; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="header-row">
+            <h2>Регистрация</h2>
+            <a href="/" class="link">Войти</a>
+        </div>
+        <form action="/register" method="POST">
+            <input name="username" placeholder="Логин" required>
+            <input name="password" type="password" placeholder="Пароль" required>
+            <button type="submit">Продолжить</button>
+        </form>
+    </div>
+</body>
+</html>

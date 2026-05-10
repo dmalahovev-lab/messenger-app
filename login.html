@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Вход</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #1a1625; color: white; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: #252033; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); width: 380px; position: relative; }
+        .header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        h2 { margin: 0; font-size: 24px; font-weight: normal; }
+        .link { color: #8a63f2; text-decoration: none; font-size: 14px; background: rgba(138, 99, 242, 0.1); padding: 5px 12px; border-radius: 8px; transition: 0.3s; }
+        .link:hover { background: rgba(138, 99, 242, 0.2); }
+        input { display: block; width: 100%; background: #2d273f; border: none; padding: 15px; margin-bottom: 15px; border-radius: 12px; color: white; outline: none; box-sizing: border-box; }
+        button { width: 100%; padding: 15px; background: #3a169e; color: white; border: none; border-radius: 12px; font-size: 18px; cursor: pointer; transition: 0.3s; margin-top: 10px; }
+        button:hover { background: #4a1fb8; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="header-row">
+            <h2>Вход в аккаунт</h2>
+            <div>
+                <span style="font-size: 12px; opacity: 0.6; margin-right: 5px;">Нет аккаунта?</span>
+                <a href="/register" class="link">Зарегистрироваться</a>
+            </div>
+        </div>
+        <form action="/login" method="POST">
+            <input name="username" placeholder="Логин" required>
+            <input name="password" type="password" placeholder="Пароль" required>
+            <button type="submit">Войти</button>
+        </form>
+    </div>
+</body>
+</html>
